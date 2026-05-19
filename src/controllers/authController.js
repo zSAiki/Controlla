@@ -1,31 +1,11 @@
-const userService = require('../services/userServices')
+const { use } = require('../routes')
+const transaction = require('../services/transactions-service')
 
-// login
+
 module.exports = {
-  index: (req, res) =>{
-    res.render('index')
-  },
-
-  login: (req, res) => {
-    const {username, password } = req.body
-    const user = userService.login(username, password)
-    if(!user){
-      return res.redirect('/')
-    }
-  res.render('/dashboard')
-  },
-  register: (req, res) => {
-    const {username, email, password } = req.body
-    const user = userService.register(username, email, password)
-    if(!user){
-      return res.redirect('/')
-    }
-    res.render('/dashboard')
+  new: (req, res) => {
+    const {name, date, type, category, value} = req.body
+    transaction.transaction(name, date, type, category, value)
+    res.status(201).json({message: "transaction confirmed!"})
   }
 }
-// register
-
-// admin 
-
-
-  
